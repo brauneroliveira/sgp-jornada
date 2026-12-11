@@ -12,7 +12,8 @@
     .sidebar { position: fixed; inset: 0 auto 0 0; width: 70px; display: flex; flex-direction: column; align-items: center; background: #fff; border-right: 1px solid #e5e7eb; box-shadow: 2px 0 8px rgba(17, 24, 39, .05); z-index: 2; }
     .brand { width: 70px; height: 96px; display: grid; place-items: center; border-bottom: 1px solid #e5e7eb; }
     .brand img { width: 52px; height: 62px; object-fit: contain; }
-    .brand .journey-brand { width: 185px; height: auto; }
+    .brand .journey-brand { width: 58px; height: 58px; object-fit: contain; }
+    .brand .brand-label { color: #333cf6; font-size: 17px; line-height: 1.1; font-weight: 700; text-align: left; }
     .nav { width: 100%; padding-top: 132px; }
     .nav-item { width: 70px; height: 54px; display: grid; place-items: center; color: #333; text-decoration: none; border-left: 3px solid transparent; }
     .nav-icon { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
@@ -102,31 +103,21 @@
     .user strong { font-size: 15px; }
     .user span { margin-top: 4px; color: #475467; font-size: 13px; line-height: 1.25; }
     .content { width: calc(100% - 220px); margin-left: 220px; padding: 8px 40px 48px; }
+    .sidebar { display: none; }
+    .content { width: 100%; margin-left: 0; padding: 24px 56px 48px; }
+    .page-brand { display: inline-flex; align-items: center; gap: 14px; }
+    .page-brand img { width: 64px; height: 64px; object-fit: contain; }
+    .page-brand span { color: #333cf6; font-size: 28px; line-height: 1.1; font-weight: 700; }
+    .breadcrumbs { display: none; }
     @media (max-width: 900px) { .sidebar { width: 180px; } .content { width: calc(100% - 180px); margin-left: 180px; padding: 8px 20px 40px; } }
-    @media (max-width: 640px) { .sidebar { position: static; width: 64px; } .brand { height: 100px; padding: 8px; } .brand img { width: 48px; object-fit: cover; object-position: left; } .nav-item { justify-content: center; padding: 0; } .nav-item span, .user div:last-child { display: none; } .user { padding: 12px; } .content { width: calc(100% - 64px); margin-left: 0; padding: 16px 12px; } }
+    @media (max-width: 640px) { .sidebar { position: static; width: 64px; } .brand { height: 100px; padding: 8px; } .brand img { width: 48px; object-fit: cover; object-position: left; } .brand .brand-label { display: none; } .nav-item { justify-content: center; padding: 0; } .nav-item span, .user div:last-child { display: none; } .user { padding: 12px; } .content { width: calc(100% - 64px); margin-left: 0; padding: 16px 12px; } }
       </style>
 </head>
 <body>
   <div class="app">
-    <aside class="sidebar">
-      <a class="brand" href="inicio.html" aria-label="Ir para o início"><svg class="journey-brand" viewBox="0 0 600 130" role="img" aria-labelledby="brand-journey-title brand-journey-desc">
-          <title id="brand-journey-title">Jornada da Rede</title>
-          <desc id="brand-journey-desc">Quatro etapas conectadas representando a jornada da rede</desc>
-          <path d="M28 51H210" stroke="#7d83ff" stroke-width="10" stroke-linecap="round"/>
-          <path d="m198 39 18 12-18 12" fill="none" stroke="#7d83ff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
-          <circle cx="42" cy="51" r="21" fill="#333cf6"/><circle cx="98" cy="51" r="21" fill="#6bcb3d"/><circle cx="154" cy="51" r="21" fill="#f3d244"/><circle cx="210" cy="51" r="21" fill="#e0411c"/>
-          <path d="M34 51l6 6 11-13M90 51l6 6 11-13M146 51l6 6 11-13M202 51l6 6 11-13" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-          <text x="250" y="80" fill="#333cf6" font-family="Arial, Helvetica, sans-serif" font-size="44" font-weight="700">Jornada da Rede</text>
-        </svg></a>
-      <nav class="nav" aria-label="Navegação principal">
-        <a class="nav-item active" href="jornada-usuario.html"><svg class="nav-icon" viewBox="0 0 24 24"><path d="M3 21h18V3H3v18Zm2-2V5h14v14H5Zm2-2h2v-3H7v3Zm4 0h2v-3h-2v3Zm4 0h2v-3h-2v3ZM7 7h2v3H7V7Zm4 0h2v3h-2V7Zm4 0h2v3h-2V7Z"/></svg><span>Jornada da Rede</span></a>
-      </nav>
-      <div class="user"><div class="avatar">B</div><div><strong>Brauner</strong><span>Secretaria Municipal de Educação de Alagoas</span></div></div>
-    </aside>
     <main class="content">
-      <div class="breadcrumbs"><a href="inicio.html">⌂</a><span class="chevron">›</span><a href="#">Jornada da Rede</a><span class="chevron">›</span><span>Visualizar jornada</span></div>
       <header class="page-header">
-        <div class="title-wrap"><a class="back" href="escolher-sistema.html" aria-label="Voltar">←</a><span class="title-icon"><svg viewBox="0 0 24 24" aria-label="Instituição"><path d="M3 21h18V3H3v18Zm2-2V5h14v14H5Zm2-2h2v-3H7v3Zm4 0h2v-3h-2v3Zm4 0h2v-3h-2v3ZM7 7h2v3H7V7Zm4 0h2v3h-2V7Zm4 0h2v3h-2V7Z"/></svg></span><h1>Jornada da Rede</h1></div>
+        <div class="title-wrap"><a class="back" href="escolher-sistema.html" aria-label="Voltar">←</a><div class="page-brand"><img src="logo-jornada.png" alt="Logotipo Jornada da Rede"><span>Jornada da Rede</span></div></div>
       </header>
       <section class="student"><h2 class="student-name">Secretaria Municipal de Educação</h2><p class="student-meta"><strong>Município:</strong> Maceió&nbsp;&nbsp; · &nbsp;&nbsp;<strong>Estado:</strong> AL</p><div class="adherence-section"><div class="adherence-group"><p class="adherence-label">Adesões concluídas:</p><div class="adherence-badges"><span class="adherence-badge">Sistema Gestão Presente (SGP)</span><span class="adherence-badge">Gestão Presente na Escola (GPE)</span></div></div><div class="adherence-group"><p class="adherence-label">Adesões em andamento:</p><div class="adherence-badges"><span class="adherence-badge pending">Gestão Presente na Educação Infantil (GPEI)</span></div></div></div></section>
       <nav class="system-tabs" aria-label="Sistemas da rede">
