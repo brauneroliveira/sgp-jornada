@@ -29,7 +29,7 @@
     .journey-summary-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 22px; }
     .journey-summary-header h2 { margin: 0; font-size: 21px; }
     .journey-summary-header a { color: #0564bd; font-size: 14px; font-weight: 700; text-decoration: none; white-space: nowrap; }
-    .journey-track { display: grid; grid-template-columns: repeat(7, 1fr); align-items: start; }
+    .journey-track { display: grid; grid-template-columns: repeat(4, 1fr); align-items: start; }
     .journey-step { position: relative; text-align: center; }
     .journey-step:not(:last-child)::after { content: ""; position: absolute; z-index: 0; top: 14px; left: 50%; width: 100%; border-top: 3px solid #d9dee7; }
     .journey-step.done:not(:last-child)::after { border-color: #0564bd; }
@@ -39,6 +39,21 @@
     .journey-step strong { display: block; min-height: 34px; font-size: 12px; line-height: 1.25; }
     .journey-step span { display: block; margin-top: 4px; color: #667085; font-size: 12px; }
     .journey-step.current strong, .journey-step.current span { color: #8a5a00; }
+    .summary-card { cursor: pointer; }
+    .summary-card:focus-visible { outline: 3px solid #7d83ff; outline-offset: 4px; border-radius: 6px; }
+    .panel-overlay { position: fixed; inset: 0; z-index: 4; background: rgba(15, 23, 42, .25); opacity: 0; pointer-events: none; transition: opacity .2s; }
+    .detail-panel { position: fixed; z-index: 5; top: 0; right: 0; width: min(440px, 100vw); height: 100vh; overflow-y: auto; padding: 28px; background: #fff; box-shadow: -8px 0 24px rgba(15, 23, 42, .16); transform: translateX(100%); transition: transform .24s ease; }
+    .panel-overlay.open { opacity: 1; pointer-events: auto; }
+    .detail-panel.open { transform: translateX(0); }
+    .detail-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; padding-bottom: 20px; border-bottom: 1px solid #e5e7eb; }
+    .detail-header h2 { margin: 0; color: #03447f; font-size: 22px; line-height: 1.3; }
+    .close-panel { width: 32px; height: 32px; border: 0; border-radius: 50%; color: #344054; background: #edf5ff; font-size: 22px; cursor: pointer; }
+    .detail-block { margin-top: 24px; }
+    .detail-block h3 { margin: 0 0 8px; color: #16243a; font-size: 16px; }
+    .detail-block p { color: #475467; font-size: 14px; line-height: 1.5; }
+    .help-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+    .help-actions a { display: inline-flex; align-items: center; justify-content: center; padding: 10px 14px; border-radius: 22px; color: #fff; background: #0564bd; font-size: 14px; font-weight: 700; text-decoration: none; }
+    .help-actions a.whatsapp { background: #159447; }
     .section-heading { display: flex; align-items: flex-start; gap: 16px; margin: 0 0 22px; }
     .section-heading svg { width: 25px; height: 25px; margin-top: 2px; fill: #0564bd; }
     .section-heading h2 { margin: 0; font-size: 25px; }
@@ -77,7 +92,6 @@
         <a class="nav-item" href="#"><svg class="nav-icon" viewBox="0 0 24 24"><path d="M4 3h16v18H4V3Zm3 3v3h3V6H7Zm5 0v3h5V6h-5ZM7 11v3h3v-3H7Zm5 0v3h5v-3h-5ZM7 16v3h3v-3H7Zm5 0v3h5v-3h-5Z"/></svg><span>Componentes Curriculares</span></a>
         <a class="nav-item" href="#"><svg class="nav-icon" viewBox="0 0 24 24"><path d="M3 19V5h2v10l5-5 3 3 6-8 2 1-7 10-3-3-6 6H3Z"/></svg><span>Avaliação de Desempenho</span></a>
         <a class="nav-item" href="#"><svg class="nav-icon" viewBox="0 0 24 24"><path d="M3 21V6l9-4 9 4v15H3Zm3-2h3v-5H6v5Zm5 0h2v-5h-2v5Zm4 0h3v-5h-3v5ZM7 8h10v3H7V8Z"/></svg><span>Escolas</span></a>
-        <a class="nav-item" href="jornada-usuario.html"><svg class="nav-icon" viewBox="0 0 24 24"><path d="M4 4h16v16H4V4Zm3 3v3h3V7H7Zm5 0v3h5V7h-5ZM7 12v3h3v-3H7Zm5 0v3h5v-3h-5Z"/></svg><span>Jornada da Rede</span></a>
         <a class="nav-item" href="#"><svg class="nav-icon" viewBox="0 0 24 24"><path d="M4 4h10v16H4V4Zm12 5 4 3-4 3v-2h-5v-2h5V9Z"/></svg><span>Exportar Dados</span></a>
         <a class="nav-item" href="#"><svg class="nav-icon" viewBox="0 0 24 24"><path d="M3 19V5h2v10l5-5 3 3 6-8 2 1-7 10-3-3-6 6H3Z"/></svg><span>Indicadores</span></a>
       </nav>
@@ -88,13 +102,18 @@
       <section class="journey-summary" aria-labelledby="journey-summary-title">
         <div class="journey-summary-header"><h2 id="journey-summary-title">Jornada da Rede</h2><a href="jornada-usuario.html">Ver jornada completa</a></div>
         <div class="journey-track">
-          <div class="journey-step done"><div class="journey-dot">G0</div><strong>Rede sem adesão ao MEC Gestão Presente</strong><span>Concluído</span></div>
-          <div class="journey-step done"><div class="journey-dot">G1</div><strong>Aderiu, mas não indicou operador</strong><span>Concluído</span></div>
-          <div class="journey-step done"><div class="journey-dot">G2</div><strong>Indicou operador, mas operador não acessou o SGP</strong><span>Concluído</span></div>
-          <div class="journey-step done"><div class="journey-dot">G3</div><strong>Acessou o SGP, mas não enviou dados</strong><span>Concluído</span></div>
-          <div class="journey-step current"><div class="journey-dot">G4.1</div><strong>Enviou dados apenas de estudantes</strong><span>Pendente</span></div>
-          <div class="journey-step"><div class="journey-dot">G4.2</div><strong>Enviou dados apenas de profissionais</strong><span>Pendente</span></div>
-          <div class="journey-step"><div class="journey-dot">G5</div><strong>Enviou dados de ambas as categorias</strong><span>Pendente</span></div>
+          <div class="journey-step done summary-card" tabindex="0" data-title="Adesão" data-description="A rede já realizou a adesão via SIMEC" data-next="Etapa concluída. Não é necessária nenhuma ação adicional neste momento.">
+            <div class="journey-dot" aria-label="Concluído">✓</div><strong>Adesão</strong>
+          </div>
+          <div class="journey-step done summary-card" tabindex="0" data-title="Operador indicado" data-description="A rede já indicou um ou mais operadores durante o processo de adesão no SIMEC" data-next="Etapa concluída. Não é necessária nenhuma ação adicional neste momento.">
+            <div class="journey-dot" aria-label="Concluído">✓</div><strong>Operador indicado</strong>
+          </div>
+          <div class="journey-step done summary-card" tabindex="0" data-title="Acesso realizado" data-description="Um ou mais operadores da rede já realizaram acesso ao Sistema Gestão Presente (SGP)" data-next="Etapa concluída. Não é necessária nenhuma ação adicional neste momento.">
+            <div class="journey-dot" aria-label="Concluído">✓</div><strong>Acesso realizado</strong>
+          </div>
+          <div class="journey-step current summary-card" tabindex="0" data-title="Dados enviados" data-description="O próximo passo é realização do envio de dados da rede referente ao Conjunto Mínimo de Dados da Educação Básica (CMDEB)." data-next="Acompanhar a janela de envio e realizar o envio dos dados da rede.">
+            <div class="journey-dot" aria-label="Pendente">⌛</div><strong>Dados enviados</strong>
+          </div>
         </div>
       </section>
       <section>
@@ -114,5 +133,31 @@
       </div></section>
     </main>
   </div>
+  <div class="panel-overlay" id="panelOverlay"></div>
+  <aside class="detail-panel" id="detailPanel" aria-hidden="true">
+    <div class="detail-header"><h2 id="detailTitle">Detalhes da jornada</h2><button class="close-panel" id="closePanel" aria-label="Fechar">×</button></div>
+    <div class="detail-block"><h3>Descrição</h3><p id="detailDescription"></p></div>
+    <div class="detail-block"><h3>Próximos passos</h3><p id="detailNext"></p></div>
+    <div class="detail-block" id="detailHelp"><h3>Pedir ajuda à consultoria</h3><p>Fale com a equipe de apoio para esclarecer dúvidas sobre esta etapa.</p><div class="help-actions"><a class="whatsapp" href="https://web.whatsapp.com/" target="_blank" rel="noopener">WhatsApp Web</a><a href="https://sgp.hmg.gestaopresente.mec.gov.br/contato" target="_blank" rel="noopener">Fale conosco</a></div></div>
+  </aside>
+  <script>
+    const panel = document.getElementById('detailPanel');
+    const overlay = document.getElementById('panelOverlay');
+    const closePanel = () => { panel.classList.remove('open'); overlay.classList.remove('open'); panel.setAttribute('aria-hidden', 'true'); };
+    const openSummaryPanel = (card) => {
+      document.getElementById('detailTitle').textContent = card.dataset.title;
+      document.getElementById('detailDescription').textContent = card.dataset.description;
+      document.getElementById('detailNext').textContent = card.dataset.next;
+      document.getElementById('detailHelp').style.display = card.classList.contains('current') ? '' : 'none';
+      panel.classList.add('open'); overlay.classList.add('open'); panel.setAttribute('aria-hidden', 'false');
+    };
+    document.querySelectorAll('.summary-card').forEach((card) => {
+      card.addEventListener('click', () => openSummaryPanel(card));
+      card.addEventListener('keydown', (event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openSummaryPanel(card); } });
+    });
+    document.getElementById('closePanel').addEventListener('click', closePanel);
+    overlay.addEventListener('click', closePanel);
+    document.addEventListener('keydown', (event) => { if (event.key === 'Escape') closePanel(); });
+  </script>
 </body>
 </html>

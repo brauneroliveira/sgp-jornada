@@ -170,7 +170,7 @@
     <div class="detail-block"><h3>Descrição</h3><p id="detailDescription"></p></div>
     <div class="detail-block"><h3>Próximos passos</h3><p id="detailNext"></p></div>
     <div class="detail-block"><h3>Materiais de apoio</h3><p id="detailMaterials"></p></div>
-    <div class="detail-block"><h3>Pedir ajuda à consultoria</h3><p>Fale com a equipe de apoio para esclarecer dúvidas sobre esta etapa.</p><div class="help-actions"><a class="whatsapp" href="https://web.whatsapp.com/" target="_blank" rel="noopener">WhatsApp Web</a><a href="https://sgp.hmg.gestaopresente.mec.gov.br/contato" target="_blank" rel="noopener">Fale conosco</a></div></div>
+    <div class="detail-block" id="detailHelp"><h3>Pedir ajuda à consultoria</h3><p>Fale com a equipe de apoio para esclarecer dúvidas sobre esta etapa.</p><div class="help-actions"><a class="whatsapp" href="https://web.whatsapp.com/" target="_blank" rel="noopener">WhatsApp Web</a><a href="https://sgp.hmg.gestaopresente.mec.gov.br/contato" target="_blank" rel="noopener">Fale conosco</a></div></div>
   </aside>
   <script>
     document.querySelectorAll('.system-tab').forEach((tab) => {
@@ -192,6 +192,7 @@
         document.getElementById('detailDescription').textContent = card.dataset.description;
         document.getElementById('detailNext').textContent = card.dataset.next;
         document.getElementById('detailMaterials').textContent = card.dataset.materials;
+        document.getElementById('detailHelp').style.display = card.querySelector('.status.pending') ? '' : 'none';
         panel.classList.add('open'); overlay.classList.add('open'); panel.setAttribute('aria-hidden', 'false');
       };
       card.addEventListener('click', openPanel);
