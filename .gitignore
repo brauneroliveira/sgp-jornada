@@ -1,0 +1,29 @@
+# Versão publicada no GitHub Pages
+# A pasta sgp-app-jornada-standalone permanece versionada por ser autocontida.
+
+# Materiais de referência e arquivos HTML extraídos do sistema original
+/sgp-app/
+/sgp-escolher-sistema/
+/sgp-historico-estudante/
+/sgp-inicio/
+/sgp-login-local/
+/login.png
+
+# Arquivos locais do editor e do sistema operacional
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Arquivos temporários e cópias de edição
+*.tmp
+*.temp
+*.bak
+*.swp
+*~
+
+# Saídas comuns de ferramentas de desenvolvimento
+node_modules/
+dist/
+build/
+coverage/
