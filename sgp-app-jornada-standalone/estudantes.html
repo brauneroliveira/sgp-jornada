@@ -44,6 +44,18 @@
     .journey-step strong { display: block; min-height: 34px; padding: 0 8px; font-size: 12px; line-height: 1.25; }
     .journey-step span { display: block; margin-top: 4px; color: #667085; font-size: 12px; }
     .journey-step.current strong, .journey-step.current span { color: #8a5a00; }
+    .journey-step[tabindex] { cursor: pointer; }
+    .journey-step[tabindex]:focus-visible { outline: 3px solid #7d83ff; outline-offset: 4px; border-radius: 6px; }
+    .panel-overlay { position: fixed; inset: 0; z-index: 4; background: rgba(15, 23, 42, .25); opacity: 0; pointer-events: none; transition: opacity .2s; }
+    .detail-panel { position: fixed; z-index: 5; top: 0; right: 0; width: min(440px, 100vw); height: 100vh; overflow-y: auto; padding: 28px; background: #fff; box-shadow: -8px 0 24px rgba(15, 23, 42, .16); transform: translateX(100%); transition: transform .24s ease; }
+    .panel-overlay.open { opacity: 1; pointer-events: auto; }
+    .detail-panel.open { transform: translateX(0); }
+    .detail-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; padding-bottom: 20px; border-bottom: 1px solid #e5e7eb; }
+    .detail-header h2 { margin: 0; color: #03447f; font-size: 22px; line-height: 1.3; }
+    .close-panel { width: 32px; height: 32px; border: 0; border-radius: 50%; color: #344054; background: #edf5ff; font-size: 22px; cursor: pointer; }
+    .detail-block { margin-top: 24px; }
+    .detail-block h3 { margin: 0 0 8px; color: #16243a; font-size: 16px; }
+    .detail-block p { margin: 0; color: #475467; font-size: 14px; line-height: 1.5; }
     .window { margin-bottom: 30px; padding: 18px 16px 28px; background: #f7f7f7; }
     .window h2 { margin: 0 0 20px; font-size: 20px; }
     .periods { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; padding: 16px 32px 22px; background: #fff; }
@@ -91,15 +103,14 @@
       <div class="user"><div class="avatar">S</div><div><strong>Silvia Marques</strong><span>Gestora Estadual<br>Acre</span></div></div>
     </aside>
     <main>
-      <div class="breadcrumbs"><span class="home">⌂</span><span>›</span><span>Gerenciar estudantes</span></div>
       <header class="page-header"><div class="page-title"><span class="title-icon">♟</span><h1>Gerenciar estudantes</h1></div><div class="actions"><button class="button" type="button">♟&nbsp; Adicionar estudante</button><button class="button outline" type="button">↶&nbsp; Visualizar histórico</button></div></header>
       <section class="journey-summary" aria-labelledby="student-journey-title">
         <div class="journey-summary-header"><h2 id="student-journey-title">Envio de Dados - Estudantes</h2><a href="jornada-rede.html#sgp-j2">Ver jornada completa</a></div>
         <div class="journey-track">
-          <div class="journey-step done"><div class="journey-dot">E1</div><strong>Cadastramento de Matrículas</strong><span>Concluído</span></div>
-          <div class="journey-step current"><div class="journey-dot">E2</div><strong>Envio de Frequências</strong><span>Pendente</span></div>
-          <div class="journey-step"><div class="journey-dot">E3</div><strong>Avaliação de Desempenho</strong><span>Aguardando</span></div>
-          <div class="journey-step"><div class="journey-dot">E4</div><strong>Movimentação (Rendimento)</strong><span>Aguardando</span></div>
+          <div class="journey-step done" tabindex="0" data-title="E1 — Cadastramento de Matrículas" data-description="O cadastramento de matrículas dos estudantes foi concluído." data-next="Nenhuma ação pendente nesta etapa." data-materials="Manual de cadastramento de matrículas."><div class="journey-dot" aria-label="Concluído">✓</div><strong>Cadastramento de Matrículas</strong></div>
+          <div class="journey-step current" tabindex="0" data-title="E2 — Envio de Frequências" data-description="O envio de frequências ainda está pendente para esta rede." data-next="Enviar os registros de frequência dos estudantes." data-materials="Manual de envio de frequências."><div class="journey-dot" aria-label="Pendente">⌛</div><strong>Envio de Frequências</strong></div>
+          <div class="journey-step" tabindex="0" data-title="E3 — Avaliação de Desempenho" data-description="A avaliação de desempenho aguarda a conclusão das etapas anteriores." data-next="Registrar as avaliações de desempenho dos estudantes após o envio de frequências." data-materials="Orientações de avaliação de desempenho."><div class="journey-dot" aria-label="Aguardando">⌛</div><strong>Avaliação de Desempenho</strong></div>
+          <div class="journey-step" tabindex="0" data-title="E4 — Movimentação (Rendimento)" data-description="A movimentação e o rendimento aguardam a conclusão das etapas anteriores." data-next="Registrar a movimentação e o rendimento dos estudantes." data-materials="Orientações de movimentação e rendimento."><div class="journey-dot" aria-label="Aguardando">⌛</div><strong>Movimentação (Rendimento)</strong></div>
         </div>
       </section>
       <section class="window"><h2>Janela MEC Gestão Presente</h2><div class="periods">
@@ -114,5 +125,31 @@
       <section class="content-card registered"><div class="manual"><div><h2>⇩&nbsp; Estudantes cadastrados na rede</h2><p>Confira a seguir a lista dos estudantes da rede que já estão cadastrados no MEC Gestão Presente ou faça o download da planilha com o registro completo.</p></div><button class="button outline" type="button">⇩&nbsp; Baixar registro completo</button></div></section>
     </main>
   </div>
+  <div class="panel-overlay" id="panelOverlay"></div>
+  <aside class="detail-panel" id="detailPanel" aria-hidden="true">
+    <div class="detail-header"><h2 id="detailTitle">Detalhes da jornada</h2><button class="close-panel" id="closePanel" aria-label="Fechar">×</button></div>
+    <div class="detail-block"><h3>Descrição</h3><p id="detailDescription"></p></div>
+    <div class="detail-block"><h3>Próximos passos</h3><p id="detailNext"></p></div>
+    <div class="detail-block"><h3>Materiais de apoio</h3><p id="detailMaterials"></p></div>
+  </aside>
+  <script>
+    const panel = document.getElementById('detailPanel');
+    const overlay = document.getElementById('panelOverlay');
+    const closePanel = () => { panel.classList.remove('open'); overlay.classList.remove('open'); panel.setAttribute('aria-hidden', 'true'); };
+    document.querySelectorAll('.journey-step[tabindex]').forEach((step) => {
+      const openPanel = () => {
+        document.getElementById('detailTitle').textContent = step.dataset.title;
+        document.getElementById('detailDescription').textContent = step.dataset.description;
+        document.getElementById('detailNext').textContent = step.dataset.next;
+        document.getElementById('detailMaterials').textContent = step.dataset.materials;
+        panel.classList.add('open'); overlay.classList.add('open'); panel.setAttribute('aria-hidden', 'false');
+      };
+      step.addEventListener('click', openPanel);
+      step.addEventListener('keydown', (event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openPanel(); } });
+    });
+    document.getElementById('closePanel').addEventListener('click', closePanel);
+    overlay.addEventListener('click', closePanel);
+    document.addEventListener('keydown', (event) => { if (event.key === 'Escape') closePanel(); });
+  </script>
 </body>
 </html>
