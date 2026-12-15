@@ -30,6 +30,20 @@
     .actions { display: flex; gap: 16px; }
     .button { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 0 22px; border: 0; border-radius: 24px; color: #fff; background: #0564bd; font-size: 15px; font-weight: 700; text-decoration: none; }
     .button.outline { color: #0564bd; border: 2px solid #d0d5dd; background: #fff; }
+    .journey-summary { margin: 0 0 30px; padding: 20px 22px 18px; border: 1px solid #e5e7eb; border-radius: 8px; background: #fff; }
+    .journey-summary-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 22px; }
+    .journey-summary-header h2 { margin: 0; color: #101828; font-size: 20px; }
+    .journey-summary-header a { color: #0564bd; font-size: 14px; font-weight: 700; text-decoration: none; white-space: nowrap; }
+    .journey-track { display: grid; grid-template-columns: repeat(4, 1fr); align-items: start; }
+    .journey-step { position: relative; min-width: 0; text-align: center; }
+    .journey-step:not(:last-child)::after { content: ""; position: absolute; z-index: 0; top: 14px; left: 50%; width: 100%; border-top: 3px solid #d9dee7; }
+    .journey-step.done:not(:last-child)::after { border-color: #0564bd; }
+    .journey-dot { position: relative; z-index: 1; display: grid; place-items: center; width: 30px; height: 30px; margin: 0 auto 9px; border: 3px solid #cbd5e1; border-radius: 50%; color: #667085; background: #fff; font-size: 12px; font-weight: 700; }
+    .journey-step.done .journey-dot { border-color: #0564bd; color: #fff; background: #0564bd; }
+    .journey-step.current .journey-dot { border-color: #d99a00; color: #8a5a00; background: #fff4c2; }
+    .journey-step strong { display: block; min-height: 34px; padding: 0 8px; font-size: 12px; line-height: 1.25; }
+    .journey-step span { display: block; margin-top: 4px; color: #667085; font-size: 12px; }
+    .journey-step.current strong, .journey-step.current span { color: #8a5a00; }
     .window { margin-bottom: 30px; padding: 18px 16px 28px; background: #f7f7f7; }
     .window h2 { margin: 0 0 20px; font-size: 20px; }
     .periods { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; padding: 16px 32px 22px; background: #fff; }
@@ -55,7 +69,7 @@
     .manual-actions { display: flex; gap: 12px; }
     .registered { background: #eaf4ff; }
     @media (max-width: 900px) { .sidebar { width: 180px; } main { width: calc(100% - 180px); margin-left: 180px; padding: 0 20px 40px; } .periods, .stats { grid-template-columns: repeat(2, 1fr); } .stat:nth-child(2) { border-right: 0; } .stat:last-child { grid-column: 1 / -1; border-top: 1px solid #d0d5dd; } }
-    @media (max-width: 640px) { .sidebar { position: static; width: 64px; } .brand { height: 100px; padding: 8px; } .brand img { width: 48px; object-fit: cover; object-position: left; } .nav-item { justify-content: center; padding: 0; } .nav-item span, .user div:last-child { display: none; } .user { padding: 12px; } main { width: calc(100% - 64px); margin-left: 0; padding: 0 12px 28px; } .page-header, .notice, .manual { align-items: flex-start; flex-direction: column; } .actions, .manual-actions { flex-wrap: wrap; } .periods, .stats { grid-template-columns: 1fr; } .stat { border-right: 0; border-bottom: 1px solid #d0d5dd; } .stat:last-child { grid-column: auto; border-bottom: 0; } }
+    @media (max-width: 640px) { .sidebar { position: static; width: 64px; } .brand { height: 100px; padding: 8px; } .brand img { width: 48px; object-fit: cover; object-position: left; } .nav-item { justify-content: center; padding: 0; } .nav-item span, .user div:last-child { display: none; } .user { padding: 12px; } main { width: calc(100% - 64px); margin-left: 0; padding: 0 12px 28px; } .page-header, .notice, .manual { align-items: flex-start; flex-direction: column; } .actions, .manual-actions { flex-wrap: wrap; } .journey-summary { overflow-x: auto; } .journey-summary-header { align-items: flex-start; flex-direction: column; } .journey-track { min-width: 680px; } .periods, .stats { grid-template-columns: 1fr; } .stat { border-right: 0; border-bottom: 1px solid #d0d5dd; } .stat:last-child { grid-column: auto; border-bottom: 0; } }
   </style>
 </head>
 <body>
@@ -79,6 +93,15 @@
     <main>
       <div class="breadcrumbs"><span class="home">⌂</span><span>›</span><span>Gerenciar estudantes</span></div>
       <header class="page-header"><div class="page-title"><span class="title-icon">♟</span><h1>Gerenciar estudantes</h1></div><div class="actions"><button class="button" type="button">♟&nbsp; Adicionar estudante</button><button class="button outline" type="button">↶&nbsp; Visualizar histórico</button></div></header>
+      <section class="journey-summary" aria-labelledby="student-journey-title">
+        <div class="journey-summary-header"><h2 id="student-journey-title">Envio de Dados - Estudantes</h2><a href="jornada-rede.html#sgp-j2">Ver jornada completa</a></div>
+        <div class="journey-track">
+          <div class="journey-step done"><div class="journey-dot">E1</div><strong>Cadastramento de Matrículas</strong><span>Concluído</span></div>
+          <div class="journey-step current"><div class="journey-dot">E2</div><strong>Envio de Frequências</strong><span>Pendente</span></div>
+          <div class="journey-step"><div class="journey-dot">E3</div><strong>Avaliação de Desempenho</strong><span>Aguardando</span></div>
+          <div class="journey-step"><div class="journey-dot">E4</div><strong>Movimentação (Rendimento)</strong><span>Aguardando</span></div>
+        </div>
+      </section>
       <section class="window"><h2>Janela MEC Gestão Presente</h2><div class="periods">
         <div class="period"><h3>Confirmar conclusão</h3><p><strong>Início:</strong> 00:00 de 06/10/2026</p><p><strong>Encerramento:</strong> 23:59 de 30/12/2026</p><p class="remaining">21 dias restantes</p></div>
         <div class="period"><h3>Desmatrícula</h3><p><strong>Início:</strong> 00:00 de 06/10/2026</p><p><strong>Encerramento:</strong> 23:59 de 30/12/2026</p><p class="remaining">21 dias restantes</p></div>
