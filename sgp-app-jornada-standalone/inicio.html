@@ -52,8 +52,9 @@
     .detail-block h3 { margin: 0 0 8px; color: #16243a; font-size: 16px; }
     .detail-block p { color: #475467; font-size: 14px; line-height: 1.5; }
     .help-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
-    .help-actions a { display: inline-flex; align-items: center; justify-content: center; padding: 10px 14px; border-radius: 22px; color: #fff; background: #0564bd; font-size: 14px; font-weight: 700; text-decoration: none; }
-    .help-actions a.whatsapp { background: #159447; }
+    .help-actions a, .help-actions button { display: inline-flex; align-items: center; justify-content: center; padding: 10px 14px; border: 0; border-radius: 22px; color: #fff; background: #0564bd; font: inherit; font-size: 14px; font-weight: 700; text-decoration: none; }
+    .help-actions button { cursor: default; }
+    .help-actions a.whatsapp, .help-actions button.whatsapp { background: #159447; }
     .section-heading { display: flex; align-items: flex-start; gap: 16px; margin: 0 0 22px; }
     .section-heading svg { width: 25px; height: 25px; margin-top: 2px; fill: #0564bd; }
     .section-heading h2 { margin: 0; font-size: 25px; }
@@ -138,7 +139,7 @@
     <div class="detail-header"><h2 id="detailTitle">Detalhes da jornada</h2><button class="close-panel" id="closePanel" aria-label="Fechar">×</button></div>
     <div class="detail-block"><h3>Descrição</h3><p id="detailDescription"></p></div>
     <div class="detail-block"><h3>Próximos passos</h3><p id="detailNext"></p></div>
-    <div class="detail-block" id="detailHelp"><h3>Pedir ajuda à consultoria</h3><p>Fale com a equipe de apoio para esclarecer dúvidas sobre esta etapa.</p><div class="help-actions"><a class="whatsapp" href="https://web.whatsapp.com/" target="_blank" rel="noopener">WhatsApp Web</a><a href="https://sgp.hmg.gestaopresente.mec.gov.br/contato" target="_blank" rel="noopener">Fale conosco</a></div></div>
+    <div class="detail-block" id="detailHelp"><h3>Pedir ajuda à consultoria</h3><p>Fale com a equipe de apoio para esclarecer dúvidas sobre esta etapa.</p><div class="help-actions"><button class="whatsapp" type="button">WhatsApp</button><a href="https://sgp.hmg.gestaopresente.mec.gov.br/contato" target="_blank" rel="noopener">Fale conosco</a></div></div>
   </aside>
   <script>
     const panel = document.getElementById('detailPanel');

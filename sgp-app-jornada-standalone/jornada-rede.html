@@ -81,8 +81,9 @@
     .detail-block p, .detail-block li { color: #475467; font-size: 14px; line-height: 1.5; }
     .detail-block ul { margin: 0; padding-left: 20px; }
     .help-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
-    .help-actions a { display: inline-flex; align-items: center; justify-content: center; padding: 10px 14px; border-radius: 22px; color: #fff; background: #0564bd; font-size: 14px; font-weight: 700; text-decoration: none; }
-    .help-actions a.whatsapp { background: #159447; }
+    .help-actions a, .help-actions button { display: inline-flex; align-items: center; justify-content: center; padding: 10px 14px; border: 0; border-radius: 22px; color: #fff; background: #0564bd; font: inherit; font-size: 14px; font-weight: 700; text-decoration: none; }
+    .help-actions button { cursor: default; }
+    .help-actions a.whatsapp, .help-actions button.whatsapp { background: #159447; }
     .step strong { color: #16243a; }
     .status { display: inline-block; padding: 3px 9px; border-radius: 4px; color: #07913d; background: #c9f8d3; font-size: 13px; }
     .status.pending { color: #8a5a00; background: #fff0b3; }
@@ -194,11 +195,11 @@
       <section id="gpeiContent" class="tab-content is-empty">
         <div class="timeline">
           <div class="category-group">
-            <div class="category-label"><span>Adesão e Acesso</span><span class="category-status">Concluído</span></div>
+            <div class="category-label"><span>Adesão e Acesso</span><span class="category-status pending">Em andamento</span></div>
             <div class="category-timeline">
               <div class="level-row"><div class="level">E1</div><article class="level-card completed journey-card" tabindex="0" data-title="E1 — Adesão ao GPEI" data-description="Adesão ao GPEI" data-next="Nenhuma ação pendente nesta etapa." data-materials="Orientações de adesão ao GPEI."><div class="card-body"><h3>Adesão ao GPEI</h3><span class="card-link"><span class="status">Concluído</span></span></div></article></div>
-              <div class="level-row"><div class="level">E2</div><article class="level-card completed journey-card" tabindex="0" data-title="E2 — Indicação de Operador(es)" data-description="Indicação de Operador(es)" data-next="Nenhuma ação pendente nesta etapa." data-materials="Orientações para indicação de operador(es)."><div class="card-body"><h3>Indicação de Operador(es)</h3><span class="card-link"><span class="status">Concluído</span></span></div></article></div>
-              <div class="level-row"><div class="level">E2</div><article class="level-card completed journey-card" tabindex="0" data-title="E2 — Acesso do(s) Operador(es) ao GPEI" data-description="Acesso do(s) Operador(es) ao GPEI" data-next="Nenhuma ação pendente nesta etapa." data-materials="Orientações de acesso ao GPEI."><div class="card-body"><h3>Acesso do(s) Operador(es) ao GPEI</h3><span class="card-link"><span class="status">Concluído</span></span></div></article></div>
+              <div class="level-row"><div class="level">E2</div><article class="level-card journey-card" tabindex="0" data-title="E2 — Indicação de Operador(es)" data-description="Indicação de Operador(es)" data-next="Indicar o operador responsável pelo GPEI." data-materials="Orientações para indicação de operador(es)."><div class="card-body"><h3>Indicação de Operador(es)</h3><span class="card-link"><span class="status pending">Pendente</span></span></div></article></div>
+              <div class="level-row"><div class="level">E2</div><article class="level-card journey-card" tabindex="0" data-title="E2 — Acesso do(s) Operador(es) ao GPEI" data-description="Acesso do(s) Operador(es) ao GPEI" data-next="Acessar o GPEI com o operador indicado." data-materials="Orientações de acesso ao GPEI."><div class="card-body"><h3>Acesso do(s) Operador(es) ao GPEI</h3><span class="card-link"><span class="status pending">Pendente</span></span></div></article></div>
             </div>
           </div>
           <div class="category-group">
@@ -232,7 +233,7 @@
     <div class="detail-block"><h3>Descrição</h3><p id="detailDescription"></p></div>
     <div class="detail-block"><h3>Próximos passos</h3><p id="detailNext"></p></div>
     <div class="detail-block"><h3>Materiais de apoio</h3><p id="detailMaterials"></p></div>
-    <div class="detail-block" id="detailHelp"><h3>Pedir ajuda à consultoria</h3><p>Fale com a equipe de apoio para esclarecer dúvidas sobre esta etapa.</p><div class="help-actions"><a class="whatsapp" href="https://web.whatsapp.com/" target="_blank" rel="noopener">WhatsApp Web</a><a href="https://sgp.hmg.gestaopresente.mec.gov.br/contato" target="_blank" rel="noopener">Fale conosco</a></div></div>
+    <div class="detail-block" id="detailHelp"><h3>Pedir ajuda à consultoria</h3><p>Fale com a equipe de apoio para esclarecer dúvidas sobre esta etapa.</p><div class="help-actions"><button class="whatsapp" type="button">WhatsApp</button><a href="https://sgp.hmg.gestaopresente.mec.gov.br/contato" target="_blank" rel="noopener">Fale conosco</a></div></div>
   </aside>
   <script>
     const tabs = [...document.querySelectorAll('.system-tab')];
