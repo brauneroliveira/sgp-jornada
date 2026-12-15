@@ -1,0 +1,13 @@
+Categoria,Nível,Descrição,Status
+Adesão e Acesso,A1,Adesão ao MEC Gestão Presente,Concluído
+Adesão e Acesso,A2,Indicação de Operador(es),Concluído
+Adesão e Acesso,A3,Acesso do(s) Operador(es) ao SGP,Concluído
+Envio de Dados – Turmas,T1,Cadastro de Turmas,Pendente
+Envio de Dados – Turmas,T2,Turmas com Componentes Curriculares,Pendente
+Envio de Dados – Turmas,T3,Turmas com Profissionais Vinculados,Pendente
+Envio de Dados - Estudantes,E1,Cadastramento de Matrículas,Pendente
+Envio de Dados - Estudantes,E2,Envio de Frequências,Pendente
+Envio de Dados - Estudantes,E3,Movimentação (Rendimento),Pendente
+Envio de Dados - Estudantes,E4,Avaliação de Desempenho,Pendente
+Envio de Dados - Profissionais,P1,Cadastro de Profissionais (Secretaria),Pendente
+Envio de Dados - Profissionais,P2,Cadastro de Profissionais (Escola),Pendente
