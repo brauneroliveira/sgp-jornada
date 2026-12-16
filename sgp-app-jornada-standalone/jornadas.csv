@@ -1,0 +1,23 @@
+Jornada,Categoria,Nível,Descrição,Status
+GPEI,Adesão e Acesso,A1,Adesão ao GPEI,Concluído
+GPEI,Adesão e Acesso,E2,"Indicação de Operador(es)",Pendente
+GPEI,Adesão e Acesso,E2,"Acesso do(s) Operador(es) ao GPEI",Aguardando
+GPEI,Período e Vagas,E3,"Programação do Período",Aguardando
+GPEI,Período e Vagas,E4,"Vagas Informadas",Aguardando
+GPEI,Inscrições e Matrículas,E5,"Inscrições Abertas",Aguardando
+GPEI,Inscrições e Matrículas,E6,"Inscrições Realizadas",Aguardando
+GPEI,Inscrições e Matrículas,E7,"Matrículas Realizadas",Aguardando
+GPEI,Encerramento,E8,Ciclo Concluído,Aguardando
+SGP J2,Adesão e Acesso,A1,Adesão ao MEC Gestão Presente,Concluído
+SGP J2,Adesão e Acesso,A2,Indicação de Operador(es),Concluído
+SGP J2,Adesão e Acesso,A3,Acesso do(s) Operador(es) ao SGP,Concluído
+SGP J2,Envio de Dados - Turmas,T1,Cadastro de Turmas,Pendente
+SGP J2,Envio de Dados - Turmas,T2,Turmas com Componentes Curriculares,Aguardando
+SGP J2,Envio de Dados - Turmas,T3,Turmas com Estudantes Enturmados,Aguardando
+SGP J2,Envio de Dados - Turmas,T4,Turmas com Profissionais Vinculados,Aguardando
+SGP J2,Envio de Dados - Estudantes,E1,Cadastramento de Matrículas,Concluído
+SGP J2,Envio de Dados - Estudantes,E2,Envio de Frequências,Pendente
+SGP J2,Envio de Dados - Estudantes,E3,Avaliação de Desempenho,Aguardando
+SGP J2,Envio de Dados - Estudantes,E4,Movimentação (Rendimento),Aguardando
+SGP J2,Envio de Dados - Profissionais,P1,Cadastro de Profissionais (Secretaria),Pendente
+SGP J2,Envio de Dados - Profissionais,P2,Cadastro de Profissionais (Escola),Aguardando
