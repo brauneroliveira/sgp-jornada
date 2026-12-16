@@ -46,6 +46,8 @@
     .system-tab { padding: 11px 22px; border: 0; border-bottom: 3px solid transparent; color: #475467; background: transparent; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
     .system-tab.active { border-bottom-color: #0564bd; color: #0564bd; }
     .system-tab:hover { color: #0564bd; }
+    .system-tab:disabled { color: #98a2b3; cursor: not-allowed; opacity: .65; }
+    .system-tab:disabled:hover { color: #98a2b3; }
     .tab-content.is-empty { display: none; }
     .timeline { padding-top: 28px; }
     .category-group { display: grid; grid-template-columns: 180px 1fr; gap: 20px; margin-bottom: 22px; }
@@ -70,6 +72,9 @@
     .additional-cards .level-card { margin: 0; }
     .journey-card { cursor: pointer; transition: box-shadow .18s, transform .18s; }
     .journey-card:hover, .journey-card:focus { outline: none; box-shadow: 0 3px 0 #0564bd, 0 5px 14px rgba(5, 100, 189, .14); transform: translateY(-1px); }
+    #sgpJ2Content .journey-card { position: relative; padding-right: 56px; }
+    #sgpJ2Content .journey-card::after { content: "→"; position: absolute; top: 50%; right: 20px; display: grid; place-items: center; width: 32px; height: 32px; border: 1px solid #0564bd; border-radius: 50%; color: #0564bd; background: #fff; font-size: 20px; line-height: 1; transform: translateY(-50%); transition: color .18s, background .18s, box-shadow .18s; }
+    #sgpJ2Content .journey-card.active::after { color: #fff; background: #0564bd; box-shadow: 0 0 0 3px #dcecff; }
     .panel-overlay { position: fixed; inset: 0; z-index: 4; background: rgba(15, 23, 42, .25); opacity: 0; pointer-events: none; transition: opacity .2s; }
     .detail-panel { position: fixed; z-index: 5; top: 0; right: 0; width: min(440px, 100vw); height: 100vh; overflow-y: auto; padding: 28px; background: #fff; box-shadow: -8px 0 24px rgba(15, 23, 42, .16); transform: translateX(100%); transition: transform .24s ease; }
     .panel-overlay.open { opacity: 1; pointer-events: auto; }
@@ -126,7 +131,7 @@
       <nav class="system-tabs" aria-label="Sistemas da rede">
         <button class="system-tab" type="button" aria-selected="false" data-content="sgpContent" data-hash="sgp" hidden>SGP</button>
         <button class="system-tab active" type="button" aria-selected="true" data-content="sgpJ2Content" data-hash="sgp-j2">SGP</button>
-        <button class="system-tab" type="button" aria-selected="false" data-hash="gpe">GPE</button>
+        <button class="system-tab" type="button" aria-selected="false" data-hash="gpe" disabled>GPE</button>
         <button class="system-tab" type="button" aria-selected="false" data-content="gpeiContent" data-hash="gpei">GPEI</button>
       </nav>
       <section id="sgpContent" class="tab-content is-empty">
@@ -274,9 +279,17 @@
     });
     const panel = document.getElementById('detailPanel');
     const overlay = document.getElementById('panelOverlay');
-    const closePanel = () => { panel.classList.remove('open'); overlay.classList.remove('open'); panel.setAttribute('aria-hidden', 'true'); };
+    let activeCard = null;
+    const closePanel = () => {
+      panel.classList.remove('open'); overlay.classList.remove('open'); panel.setAttribute('aria-hidden', 'true');
+      if (activeCard) activeCard.classList.remove('active');
+      activeCard = null;
+    };
     document.querySelectorAll('.journey-card').forEach((card) => {
       const openPanel = () => {
+        if (activeCard) activeCard.classList.remove('active');
+        activeCard = card;
+        activeCard.classList.add('active');
         document.getElementById('detailTitle').textContent = card.dataset.title;
         document.getElementById('detailDescription').textContent = card.dataset.description;
         document.getElementById('detailNext').textContent = card.dataset.next;
